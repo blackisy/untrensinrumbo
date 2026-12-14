@@ -45,18 +45,6 @@ const articlesData = [
   }
 ];
 
-/* Fragmento gratuito del libro para el botón "Leer primer fragmento" */
-const bookExcerpt = {
-  tag: "Fragmento de muestra · Editorial Talón de Aquiles",
-  title: "Un tren sin rumbo (Capítulo I)",
-  meta: "Iker García · Lectura de cortesía",
-  content: [
-    "Nadie avisa del momento exacto en que dejas de esperar el tren correcto y empiezas a subirte al primero que abre sus puertas. Ocurre un martes cualquiera, con el café todavía templado en el vaso de cartón y la sensación de que la ciudad entera va demasiado deprisa hacia ninguna parte.",
-    "Metí en la mochila dos cuadernos a medio gastar, unos auriculares con el cable pelado y la certeza de que quedarme quieto dolía más que equivocarme de destino.",
-    "A través del cristal sucio del vagón, las luces de las farolas parecían comas suspendidas en mitad de una frase que aún no sabía cómo terminar."
-  ]
-};
-
 /* =========================================================
    INICIALIZACIÓN DE LA WEB
    ========================================================= */
@@ -98,11 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", () => navLinks.classList.remove("active"));
   });
 
-  // Botón fragmento del libro
-  document.getElementById("openExcerptBtn").addEventListener("click", () => {
-    openReaderModal(bookExcerpt.tag, bookExcerpt.title, bookExcerpt.meta, bookExcerpt.content);
-  });
-
   // Cerrar modal de lectura
   document.getElementById("readerClose").addEventListener("click", closeReaderModal);
   document.getElementById("readerBackdrop").addEventListener("click", closeReaderModal);
@@ -120,14 +103,41 @@ document.addEventListener("DOMContentLoaded", () => {
     progressBar.style.width = `${progress}%`;
   });
 
-  // Formulario de contacto (simulación elegante lista para conectar Formspree/Web3Forms)
+  // Formulario de contacto conectado a Web3Forms
   const contactForm = document.getElementById("contactForm");
   const formFeedback = document.getElementById("formFeedback");
-  contactForm.addEventListener("submit", (e) => {
+
+  contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = document.getElementById("name").value.trim();
-    formFeedback.textContent = `Gracias, ${name}. Tu mensaje ha quedado registrado. (Conecta Formspree en main.js para recibirlo directo en tu email).`;
-    contactForm.reset();
+    const submitBtn = contactForm.querySelector("button[type='submit']");
+    const originalBtnText = submitBtn.textContent;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando...";
+    formFeedback.textContent = "";
+
+    const formData = new FormData(contactForm);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        const name = document.getElementById("name").value.trim();
+        formFeedback.textContent = `Gracias, ${name}. Tu mensaje se ha enviado correctamente. Te responderé pronto.`;
+        contactForm.reset();
+      } else {
+        formFeedback.textContent = "Hubo un problema al enviar el mensaje. Inténtalo de nuevo o escríbeme por Instagram.";
+      }
+    } catch (error) {
+      formFeedback.textContent = "Error de conexión. Revisa tu internet e inténtalo de nuevo.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
   });
 
   // Animaciones de aparición al hacer scroll
