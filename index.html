@@ -1,14 +1,295 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title> HTML</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un tren sin rumbo — Iker García | Escritor y Ensayista</title>
+  <meta name="description" content="Web oficial de Iker García. Autor de 'Un tren sin rumbo'. Artículos sobre literatura, música, arte y reflexiones." />
+
+  <!-- Tipografías Google Fonts: Playfair Display (Editorial), Lora (Lectura) e Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Enlace a nuestra hoja de estilos -->
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-    <h1>lalalalalalaa, o!</h1>
-    <p>Este JAJAJAJAJAJ es un ejemplo de HTML</p>
-    <p>Este JAJAJAJAJAJ es un ejemplo de HTML</p>
-    <p>Este JAJAJAJAJAJ es un ejemplo de HTML</p>
-    <button onclick="alert('Has hecho clic')">Haz clic aquí</button>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#inicio" class="brand">Un tren sin rumbo<span>.</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#libro">El Libro</a>
+        <a href="#escritos">Escritos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto" class="nav-cta">Contacto</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SECCIÓN 1: HERO / PORTADA -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <p class="eyebrow">Literatura · Música · Crónica Cultural</p>
+        <h1 class="hero-title">Escribir es viajar sin billete de vuelta.</h1>
+        <p class="hero-subtitle">
+          Bienvenido a mi espacio personal. Un lugar donde conviven las páginas de mi libro
+          <em>Un tren sin rumbo</em>, el ruido poético de las canciones que nos salvan y artículos escritos a fuego lento.
+        </p>
+        <div class="hero-actions">
+          <a href="#libro" class="btn btn-primary">Descubrir el libro</a>
+          <a href="#escritos" class="btn btn-secondary">Leer artículos</a>
+        </div>
+      </div>
+
+      <div class="hero-quote-box reveal delay-1">
+        <blockquote>
+          «Hay trenes que no tienen estación de destino porque lo importante es quién se sube en mitad de la noche y qué canción suena en los auriculares.»
+        </blockquote>
+        <cite>— Iker García</cite>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Desliza</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: EL LIBRO -->
+  <section class="section book-section" id="libro">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Obra Publicada</span>
+        <h2 class="section-title">Un tren sin rumbo</h2>
+      </div>
+
+      <div class="book-showcase">
+        <!-- Portada del libro -->
+        <div class="book-cover-wrapper reveal">
+          <!-- NOTA PARA CUANDO PONGAS TU PORTADA REAL:
+               1. Mete la imagen en tu carpeta 'fotos' (ej. fotos/portada-libro.jpg)
+               2. Borra el <div class="book-mockup">...</div> de abajo y descomenta esta línea:
+               <img src="fotos/portada-libro.jpg" alt="Portada del libro Un tren sin rumbo" class="real-book-cover" />
+          -->
+          <div class="book-mockup">
+            <div class="book-spine"></div>
+            <div class="book-front">
+              <span class="book-author">IKER GARCÍA</span>
+              <div class="book-art-line"></div>
+              <h3 class="book-cover-title">UN TREN<br>SIN<br>RUMBO</h3>
+              <p class="book-cover-sub">Relatos, cicatrices y estaciones de paso</p>
+              <span class="book-publisher">EDITORIAL TALÓN DE AQUILES</span>
+            </div>
+          </div>
+          <p class="photo-hint">* Sustituible por tu portada real en <code>fotos/portada-libro.jpg</code></p>
+        </div>
+
+        <!-- Sinopsis y compra -->
+        <div class="book-details reveal delay-1">
+          <p class="book-lead">
+            Una travesía íntima por las estaciones de la memoria, el desencanto juvenil y esa belleza cruda que solo aparece cuando dejamos de intentar controlarlo todo.
+          </p>
+          <p class="book-text">
+            Publicado junto a <strong>Editorial Talón de Aquiles</strong>, este libro reúne textos que nacieron en libretas de madrugada, entre acordes de rock español, viajes en cercanías y preguntas que no siempre tienen respuesta. Una invitación a detener el reloj y mirar por la ventanilla.
+          </p>
+
+          <div class="book-meta">
+            <div>
+              <strong>Editorial</strong>
+              <span>Talón de Aquiles</span>
+            </div>
+            <div>
+              <strong>Género</strong>
+              <span>Narrativa / Prosa Poética</span>
+            </div>
+            <div>
+              <strong>Formato</strong>
+              <span>Edición impresa</span>
+            </div>
+          </div>
+
+          <div class="book-actions">
+            <!-- Sustituye el # por el enlace exacto de compra de Talón de Aquiles -->
+            <a href="https://editorialtalondeaquiles.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Conseguir ejemplar en Talón de Aquiles ↗
+            </a>
+            <button type="button" class="btn btn-outline" id="openExcerptBtn">
+              Leer primer fragmento
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: ESCRITOS Y ARTÍCULOS -->
+  <section class="section articles-section" id="escritos">
+    <div class="container">
+      <div class="section-header-flex reveal">
+        <div>
+          <span class="section-tag">Cuaderno y Prensa</span>
+          <h2 class="section-title">Escritos y Artículos</h2>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="propio">En esta web</button>
+          <button class="filter-btn" data-filter="externo">Publicados en medios</button>
+        </div>
+      </div>
+
+      <!-- Rejilla de artículos (se rellena dinámicamente desde js/main.js) -->
+      <div class="articles-grid" id="articlesGrid"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: SOBRE MÍ -->
+  <section class="section about-section" id="sobre-mi">
+    <div class="container about-grid">
+      <div class="about-image-col reveal">
+        <!-- NOTA PARA TU FOTO REAL:
+             Guarda tu foto en fotos/iker-autor.jpg, borra este placeholder y pon:
+             <img src="fotos/iker-autor.jpg" alt="Iker García" class="author-photo" />
+        -->
+        <div class="author-photo-placeholder">
+          <div class="placeholder-inner">
+            <span>IG</span>
+            <p>Tu fotografía aquí<br><small>(fotos/iker-autor.jpg)</small></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content-col reveal delay-1">
+        <span class="section-tag">El Autor</span>
+        <h2 class="section-title">Sobre mí</h2>
+        <p class="about-text">
+          Soy <strong>Iker García</strong>. Escribo porque es la única forma que conozco de ordenar el ruido de fuera y darle sentido a lo que pasa dentro.
+        </p>
+        <p class="about-text">
+          Me muevo entre la literatura, la música que deja huella —desde los versos afilados de Robe hasta cualquier canción que diga una verdad incómoda— y el ensayo cultural. Tras publicar <em>Un tren sin rumbo</em>, uso este rincón como cuaderno abierto para compartir artículos, reflexiones sobre arte y crónicas personales.
+        </p>
+
+        <div class="about-pillars">
+          <div class="pillar">
+            <h4>Literatura</h4>
+            <p>Narrativa íntima, relatos y prosa con pulso poético.</p>
+          </div>
+          <div class="pillar">
+            <h4>Música y Arte</h4>
+            <p>Análisis emocional de discos, letras y cultura.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: CONTACTO Y REDES -->
+  <section class="section contact-section" id="contacto">
+    <div class="container contact-grid">
+      <div class="contact-info reveal">
+        <span class="section-tag">Hablemos</span>
+        <h2 class="section-title">Contacto y Redes</h2>
+        <p class="contact-desc">
+          Si quieres proponer una colaboración, publicar uno de mis textos en tu medio, charlar sobre el libro o simplemente saludar, escríbeme por aquí o encuéntrame en redes.
+        </p>
+
+        <div class="social-cards">
+          <a href="https://www.instagram.com/_ikerrgrrc_/" target="_blank" rel="noopener noreferrer" class="social-card">
+            <div>
+              <strong>Instagram</strong>
+              <span>@_ikerrgrrc_ · Reflexiones, vídeo y cultura</span>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@_ikerrgrrc_" target="_blank" rel="noopener noreferrer" class="social-card">
+            <div>
+              <strong>TikTok</strong>
+              <span>@_ikerrgrrc_ · Literatura y música en corto</span>
+            </div>
+            <span class="arrow">↗</span>
+          </a>
+
+          <div class="social-card social-upcoming">
+            <div>
+              <strong>Podcast en Spotify <span class="badge-soon">Próximamente</span></strong>
+              <span>Conversaciones y lecturas en voz alta en camino</span>
+            </div>
+            <span class="arrow">···</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de contacto -->
+      <div class="contact-form-wrapper reveal delay-1">
+        <form id="contactForm" class="contact-form">
+          <h3>Envíame un mensaje</h3>
+          <div class="form-group">
+            <label for="name">Tu nombre</label>
+            <input type="text" id="name" name="name" placeholder="¿Cómo te llamas?" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Tu correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Asunto</label>
+            <select id="subject" name="subject">
+              <option value="libro">Sobre el libro «Un tren sin rumbo»</option>
+              <option value="prensa">Publicación / Colaboración en medio</option>
+              <option value="saludo">Comentario o saludo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="4" placeholder="Escribe aquí lo que quieras contarme..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Enviar mensaje</button>
+          <p class="form-feedback" id="formFeedback"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <span class="footer-brand">Un tren sin rumbo</span>
+        <p>© <span id="currentYear"></span> Iker García. Todos los derechos reservados.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#libro">El Libro</a>
+        <a href="#escritos">Escritos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE LECTURA (Para artículos propios y fragmento del libro) -->
+  <div class="reader-modal" id="readerModal" aria-hidden="true">
+    <div class="reader-progress-bar" id="readerProgressBar"></div>
+    <div class="reader-backdrop" id="readerBackdrop"></div>
+    <div class="reader-dialog" role="dialog" aria-modal="true">
+      <button class="reader-close" id="readerClose" aria-label="Cerrar lectura">✕ Cerrar</button>
+      <div class="reader-scroll-area" id="readerScrollArea">
+        <article class="reader-article" id="readerContent"></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enlace a nuestro JavaScript -->
+  <script src="js/main.js"></script>
 </body>
 </html>
